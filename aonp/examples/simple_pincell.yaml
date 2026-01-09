@@ -1,0 +1,42 @@
+# Simple Pincell Study - AONP Example
+# This demonstrates a basic UO2 fuel pin in water
+
+name: "simple_pincell_v1"
+description: "Single UO2 fuel pin cell for validation"
+version: "0.1.0"
+
+# Nuclear data library
+nuclear_data_id: "endfb71"
+
+# Material definitions
+materials:
+  fuel:
+    name: "UO2 Fuel"
+    density: 10.4  # g/cm³
+    temp: 900.0    # K
+    basis: "atom_frac"
+    nuclides:
+      U235: 0.03
+      U238: 0.27
+      O16: 0.70
+  
+  water:
+    name: "Light Water"
+    density: 1.0   # g/cm³
+    temp: 600.0    # K
+    basis: "atom_frac"
+    nuclides:
+      H1: 0.6667
+      O16: 0.3333
+
+# Geometry specification
+geometry:
+  geometry_script_path: "aonp/examples/pincell_geometry.py"
+
+# Monte Carlo settings
+settings:
+  batches: 120
+  inactive_batches: 20
+  particles: 10000
+  seed: 42  # Reproducibility anchor
+
